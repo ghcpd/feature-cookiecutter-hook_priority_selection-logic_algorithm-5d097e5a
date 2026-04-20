@@ -1,0 +1,1489 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `2f70fd7b-9998-4c18-b9ac-0e86540c3f3d`  
+> - **Started:** 4/20/2026, 7:05:53 AM  
+> - **Duration:** 1m 37s  
+> - **Exported:** 4/20/2026, 7:07:31 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_652fe44e.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_652fe44e.txt.**
+
+/tmp/prompt_652fe44e.txt
+
+<details>
+<summary>55 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: cookiecutter/cookiecutter
+7. - Local repo: /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo  (read & edit files here)
+8. - Docker container: bugbash-1684b7a8  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Shell hooks no longer running after upgrade to latest version
+12. 
+13. Hi, I just updated cookiecutter to the latest version and I'm running into a weird problem. I have a project template that uses both a Python hook and a shell script hook for the pre-generation step. The Python one sets up some config files, and the shell script creates a few placeholder files that my build system expects.
+14. 
+15. Before the upgrade, both hooks would run fine — I'd see all the expected files created in my output directory. Now after upgrading, only the Python hook seems to execute. The shell script hook is just completely ignored. I checked and the shell script is still in my `hooks/` folder, has the right name, and is executable. Nothing changed on my end.
+16. 
+17. My template structure has:
+18. - A Python pre-generation hook
+19. - A bash pre-generation hook
+20. 
+21. Both were running before. Now only the Python one runs. The output from the shell hook (some marker files it creates) is just missing.
+22. 
+23. I'm on Ubuntu 22.04, Python 3.10. I wonder if maybe there's some issue with how bash is being detected on my system? Or maybe a dependency update broke something with subprocess handling? I tried running the shell script manually and it works fine, so it's not a permissions issue or anything like that.
+24. 
+25. This is kind of a blocker for us because our CI pipeline depends on those marker files existing after generation. We have both hooks because the Python one handles things that need the Python runtime and the shell one does some filesystem setup that's easier in bash.
+26. 
+27. Has anyone else seen this? Is there some new config option I need to set to enable shell hooks alongside Python hooks?
+28. 
+29. ## Setup (if needed)
+30. ```bash
+31. docker exec bugbash-1684b7a8 bash -c "cd /repo && pip install -e ."
+32. ```
+33. 
+34. ## Testing
+35. Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo are immediately visible
+36. in the container. No sync step is needed.
+37. ```bash
+38. docker exec bugbash-1684b7a8 bash -c "cd /repo && python3 -m pytest tests/test_hooks.py::TestExternalHooks::test_run_hook -xvs"
+39. ```
+40. 
+41. ## Workflow
+42. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo.
+43.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+44. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+45. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo.
+46. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+47.    docker exec bugbash-1684b7a8 bash -c "cd /repo && python3 -m pytest tests/test_hooks.py::TestExternalHooks::test_run_hook -xvs"
+48. 5. **Iterate** until all tests pass.
+49. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo && git diff` to output the final patch.
+50. 
+51. IMPORTANT:
+52. - Only modify files necessary to fix the bug.
+53. - Do NOT refactor or change unrelated code.
+54. - Ensure ALL existing tests still pass.
+55.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/case_metadata.json.**
+
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/case_metadata.json
+
+```
+File too large to read at once (42.1 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "hook|hooks|priority",
+  "path": "/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo",
+  "output_mode": "files_with_matches",
+  "glob": "*.py"
+}
+```
+
+</details>
+
+<details>
+<summary>26 lines</summary>
+
+```
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/cli.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/main.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/prompt.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/generate.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/exceptions.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_custom_extensions_in_hooks.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_generate_hooks.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_cli.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/hooks-abort-render/hooks/post_gen_project.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_default_extensions.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/hooks-abort-render/hooks/pre_gen_project.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test-pyhooks/hooks/pre_prompt.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test-pyhooks/hooks/post_gen_project.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test-pyhooks/hooks/pre_gen_project.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_specify_output_dir.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_generate_files.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_abort_generate_on_hook_error.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_templates.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test-pyshellhooks/hooks/post_gen_project.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test-pyshellhooks/hooks/pre_gen_project.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_hooks.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test_pre_prompt_hooks.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/conftest.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test-extensions/custom-extension-pre/hooks/pre_gen_project.py
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/tests/test-extensions/custom-extension-post/hooks/post_gen_project.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed this to the hook runner and am reproducing the regression now.
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `bash`
+
+**Check repo status and reproduce hook test**
+
+$ cd /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo && git --no-pager status --short && echo '---TEST---' && docker exec bugbash-1684b7a8 bash -lc 'cd /repo && python3 -m pytest tests/test_hooks.py::TestExternalHooks::test_run_hook -xvs'
+
+<details>
+<summary>41 lines</summary>
+
+```
+?? final_prompt.txt
+---TEST---
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_hooks.py::TestExternalHooks::test_run_hook pre generation hook
+FAILED
+
+=================================== FAILURES ===================================
+_______________________ TestExternalHooks.test_run_hook ________________________
+
+self = <tests.test_hooks.TestExternalHooks object at 0x7a62b55a0160>
+
+    def test_run_hook(self) -> None:
+        """Execute hook from specified template in specified output \
+        directory."""
+        tests_dir = os.path.join(self.repo_path, 'input{{hooks}}')
+        with utils.work_in(self.repo_path):
+            hooks.run_hook('pre_gen_project', tests_dir, {})
+            assert os.path.isfile(os.path.join(tests_dir, 'python_pre.txt'))
+>           assert os.path.isfile(os.path.join(tests_dir, 'shell_pre.txt'))
+E           AssertionError: assert False
+E            +  where False = <function isfile at 0x7a62b76da050>('/repo/tests/test-hooks/input{{hooks}}/shell_pre.txt')
+E            +    where <function isfile at 0x7a62b76da050> = <module 'posixpath' from '/usr/local/lib/python3.10/posixpath.py'>.isfile
+E            +      where <module 'posixpath' from '/usr/local/lib/python3.10/posixpath.py'> = os.path
+E            +    and   '/repo/tests/test-hooks/input{{hooks}}/shell_pre.txt' = <function join at 0x7a62b76da950>('/repo/tests/test-hooks/input{{hooks}}', 'shell_pre.txt')
+E            +      where <function join at 0x7a62b76da950> = <module 'posixpath' from '/usr/local/lib/python3.10/posixpath.py'>.join
+E            +        where <module 'posixpath' from '/usr/local/lib/python3.10/posixpath.py'> = os.path
+
+tests/test_hooks.py:217: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_hooks.py::TestExternalHooks::test_run_hook - AssertionError: assert False
+ +  where False = <function isfile at 0x7a62b76da050>('/repo/tests/test-hooks/input{{hooks}}/shell_pre.txt')
+ +    where <function isfile at 0x7a62b76da050> = <module 'posixpath' from '/usr/local/lib/python3.10/posixpath.py'>.isfile
+ +      where <module 'posixpath' from '/usr/local/lib/python3.10/posixpath.py'> = os.path
+ +    and   '/repo/tests/test-hooks/input{{hooks}}/shell_pre.txt' = <function join at 0x7a62b76da950>('/repo/tests/test-hooks/input{{hooks}}', 'shell_pre.txt')
+ +      where <function join at 0x7a62b76da950> = <module 'posixpath' from '/usr/local/lib/python3.10/posixpath.py'>.join
+ +        where <module 'posixpath' from '/usr/local/lib/python3.10/posixpath.py'> = os.path
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.38s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py.**
+
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py
+
+<details>
+<summary>269 lines</summary>
+
+```
+1. """Functions for discovering and executing various cookiecutter hooks."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import errno
+6. import logging
+7. import os
+8. import subprocess
+9. import sys
+10. import tempfile
+11. from pathlib import Path
+12. from typing import Any
+13. 
+14. from jinja2.exceptions import UndefinedError
+15. 
+16. from cookiecutter import utils
+17. from cookiecutter.exceptions import FailedHookException
+18. from cookiecutter.utils import (
+19.     create_env_with_context,
+20.     create_tmp_repo_dir,
+21.     flatten_context_for_env,
+22.     rmtree,
+23.     work_in,
+24. )
+25. 
+26. logger = logging.getLogger(__name__)
+27. 
+28. _HOOKS = [
+29.     'pre_prompt',
+30.     'pre_gen_project',
+31.     'post_gen_project',
+32. ]
+33. EXIT_SUCCESS = 0
+34. 
+35. # Extension priority for hook script selection (lower number = higher priority).
+36. # When multiple scripts exist for the same hook, the highest-priority script
+37. # is selected to avoid duplicate execution.
+38. _EXTENSION_PRIORITY = {
+39.     '.py': 0,
+40.     '.sh': 1,
+41.     '.bash': 2,
+42.     '.bat': 3,
+43.     '.ps1': 4,
+44.     '.cmd': 5,
+45. }
+46. 
+47. 
+48. def _get_extension_priority(script_path: str) -> int:
+49.     """Return the execution priority for a script based on its file extension.
+50. 
+51.     :param script_path: Path to the script file.
+52.     :return: Priority number (lower is higher priority).
+53.     """
+54.     _, ext = os.path.splitext(script_path)
+55.     return _EXTENSION_PRIORITY.get(ext, 99)
+56. 
+57. 
+58. def _build_hook_env(context: dict[str, Any]) -> dict[str, str]:
+59.     """Build environment variables dict for hook script execution.
+60. 
+61.     Merges the current process environment with cookiecutter context variables
+62.     prefixed with ``COOKIECUTTER_``.
+63. 
+64.     :param context: Cookiecutter project template context.
+65.     :return: Environment variables dict for subprocess execution.
+66.     """
+67.     proc_env = os.environ.copy()
+68.     cc_context = context.get('cookiecutter', {})
+69.     flattened = flatten_context_for_env(cc_context, prefix='COOKIECUTTER')
+70.     proc_env.update(flattened)
+71.     return proc_env
+72. 
+73. 
+74. def valid_hook(hook_file: str, hook_name: str) -> bool:
+75.     """Determine if a hook file is valid.
+76. 
+77.     :param hook_file: The hook file to consider for validity
+78.     :param hook_name: The hook to find
+79.     :return: The hook file validity
+80.     """
+81.     filename = os.path.basename(hook_file)
+82.     basename = os.path.splitext(filename)[0]
+83.     matching_hook = basename == hook_name
+84.     supported_hook = basename in _HOOKS
+85.     backup_file = filename.endswith('~')
+86. 
+87.     return matching_hook and supported_hook and not backup_file
+88. 
+89. 
+90. def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:
+91.     """Return the best-matching hook script for the given hook name.
+92. 
+93.     Must be called with the project template as the current working directory.
+94.     When multiple scripts match the hook name (e.g. both a ``.py`` and a
+95.     ``.sh`` variant exist), the script with the highest extension priority is
+96.     selected to prevent duplicate execution of the same logical hook.
+97. 
+98.     :param hook_name: The hook to find
+99.     :param hooks_dir: The hook directory in the template
+100.     :return: A list containing the absolute path to the selected hook script,
+101.         or None if no matching script is found
+102.     """
+103.     logger.debug('hooks_dir is %s', os.path.abspath(hooks_dir))
+104. 
+105.     if not os.path.isdir(hooks_dir):
+106.         logger.debug('No hooks/dir in template_dir')
+107.         return None
+108. 
+109.     scripts = [
+110.         os.path.abspath(os.path.join(hooks_dir, hook_file))
+111.         for hook_file in os.listdir(hooks_dir)
+112.         if valid_hook(hook_file, hook_name)
+113.     ]
+114. 
+115.     if not scripts:
+116.         return None
+117. 
+118.     # Select the highest-priority script by extension
+119.     scripts.sort(key=_get_extension_priority)
+120.     selected = scripts[0]
+121.     logger.debug(
+122.         'Found %d script(s) for hook %s, selected %s',
+123.         len(scripts),
+124.         hook_name,
+125.         os.path.basename(selected),
+126.     )
+127.     return [selected]
+128. 
+129. 
+130. def run_script(
+131.     script_path: str, cwd: Path | str = '.', extra_env: dict[str, str] | None = None
+132. ) -> None:
+133.     """Execute a script from a working directory.
+134. 
+135.     :param script_path: Absolute path to the script to run.
+136.     :param cwd: The directory to run the script from.
+137.     :param extra_env: Optional environment variables to pass to the subprocess.
+138.         If provided, these are merged with the current process environment.
+139.     """
+140.     run_thru_shell = sys.platform.startswith('win')
+141.     if script_path.endswith('.py'):
+142.         script_command = [sys.executable, script_path]
+143.     else:
+144.         script_command = [script_path]
+145. 
+146.     utils.make_executable(script_path)
+147. 
+148.     # Build subprocess environment
+149.     proc_env = None
+150.     if extra_env is not None:
+151.         proc_env = os.environ.copy()
+152.         proc_env.update(extra_env)
+153. 
+154.     try:
+155.         proc = subprocess.Popen(  # nosec
+156.             script_command, shell=run_thru_shell, cwd=cwd, env=proc_env
+157.         )
+158.         exit_status = proc.wait()
+159.         if exit_status != EXIT_SUCCESS:
+160.             msg = f'Hook script failed (exit status: {exit_status})'
+161.             raise FailedHookException(msg)
+162.     except OSError as err:
+163.         if err.errno == errno.ENOEXEC:
+164.             msg = 'Hook script failed, might be an empty file or missing a shebang'
+165.             raise FailedHookException(msg) from err
+166.         msg = f'Hook script failed (error: {err})'
+167.         raise FailedHookException(msg) from err
+168. 
+169. 
+170. def run_script_with_context(
+171.     script_path: Path | str, cwd: Path | str, context: dict[str, Any]
+172. ) -> None:
+173.     """Execute a script after rendering it with Jinja.
+174. 
+175.     Context variables are also propagated to the hook script as environment
+176.     variables with a ``COOKIECUTTER_`` prefix, allowing hook scripts to access
+177.     template variables without Jinja rendering.
+178. 
+179.     :param script_path: Absolute path to the script to run.
+180.     :param cwd: The directory to run the script from.
+181.     :param context: Cookiecutter project template context.
+182.     """
+183.     _, extension = os.path.splitext(script_path)
+184. 
+185.     contents = Path(script_path).read_text(encoding='utf-8')
+186. 
+187.     with tempfile.NamedTemporaryFile(delete=False, mode='wb', suffix=extension) as temp:
+188.         env = create_env_with_context(context)
+189.         template = env.from_string(contents)
+190.         output = template.render(**context)
+191.         temp.write(output.encode('utf-8'))
+192. 
+193.     hook_env = _build_hook_env(context)
+194.     run_script(temp.name, cwd, extra_env=hook_env)
+195. 
+196. 
+197. def run_hook(hook_name: str, project_dir: Path | str, context: dict[str, Any]) -> None:
+198.     """
+199.     Try to find and execute a hook from the specified project directory.
+200. 
+201.     :param hook_name: The hook to execute.
+202.     :param project_dir: The directory to execute the script from.
+203.     :param context: Cookiecutter project context.
+204.     """
+205.     scripts = find_hook(hook_name)
+206.     if not scripts:
+207.         logger.debug('No %s hook found', hook_name)
+208.         return
+209.     logger.debug('Running hook %s', hook_name)
+210.     for script in scripts:
+211.         run_script_with_context(script, project_dir, context)
+212. 
+213. 
+214. def run_hook_from_repo_dir(
+215.     repo_dir: Path | str,
+216.     hook_name: str,
+217.     project_dir: Path | str,
+218.     context: dict[str, Any],
+219.     delete_project_on_failure: bool,
+220. ) -> None:
+221.     """Run hook from repo directory, clean project directory if hook fails.
+222. 
+223.     :param repo_dir: Project template input directory.
+224.     :param hook_name: The hook to execute.
+225.     :param project_dir: The directory to execute the script from.
+226.     :param context: Cookiecutter project context.
+227.     :param delete_project_on_failure: Delete the project directory on hook
+228.         failure?
+229.     """
+230.     with work_in(repo_dir):
+231.         try:
+232.             run_hook(hook_name, project_dir, context)
+233.         except (
+234.             FailedHookException,
+235.             UndefinedError,
+236.         ):
+237.             if delete_project_on_failure:
+238.                 rmtree(project_dir)
+239.             logger.exception(
+240.                 "Stopping generation because %s hook "
+241.                 "script didn't exit successfully",
+242.                 hook_name,
+243.             )
+244.             raise
+245. 
+246. 
+247. def run_pre_prompt_hook(repo_dir: Path | str) -> Path | str:
+248.     """Run pre_prompt hook from repo directory.
+249. 
+250.     :param repo_dir: Project template input directory.
+251.     """
+252.     # Check if we have a valid pre_prompt script
+253.     with work_in(repo_dir):
+254.         scripts = find_hook('pre_prompt')
+255.         if not scripts:
+256.             return repo_dir
+257. 
+258.     # Create a temporary directory
+259.     repo_dir = create_tmp_repo_dir(repo_dir)
+260.     with work_in(repo_dir):
+261.         scripts = find_hook('pre_prompt') or []
+262.         for script in scripts:
+263.             try:
+264.                 run_script(script, str(repo_dir))
+265.             except FailedHookException as e:  # noqa: PERF203
+266.                 msg = 'Pre-Prompt Hook script failed'
+267.                 raise FailedHookException(msg) from e
+268.     return repo_dir
+269.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/generate.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """Functions for generating a project from a project template."""
+2. 
+3. from __future__ import annotations
+4. 
+5. import fnmatch
+6. import json
+7. import logging
+8. import os
+9. import shutil
+10. import warnings
+11. from collections import OrderedDict
+12. from pathlib import Path
+13. from typing import Any
+14. 
+15. from binaryornot.check import is_binary
+16. from jinja2 import Environment, FileSystemLoader
+17. from jinja2.exceptions import TemplateSyntaxError, UndefinedError
+18. from rich.prompt import InvalidResponse
+19. 
+20. from cookiecutter.exceptions import (
+21.     ContextDecodingException,
+22.     EmptyDirNameException,
+23.     OutputDirExistsException,
+24.     UndefinedVariableInTemplate,
+25. )
+26. from cookiecutter.find import find_template
+27. from cookiecutter.hooks import run_hook_from_repo_dir
+28. from cookiecutter.prompt import YesNoPrompt
+29. from cookiecutter.utils import (
+30.     create_env_with_context,
+31.     make_sure_path_exists,
+32.     rmtree,
+33.     work_in,
+34. )
+35. 
+36. logger = logging.getLogger(__name__)
+37. 
+38. 
+39. def is_copy_only_path(path: str, context: dict[str, Any]) -> bool:
+40.     """Check whether the given `path` should only be copied and not rendered.
+41. 
+42.     Returns True if `path` matches a pattern in the given `context` dict,
+43.     otherwise False.
+44. 
+45.     :param path: A file-system path referring to a file or dir that
+46.         should be rendered or just copied.
+47.     :param context: cookiecutter context.
+48.     """
+49.     try:
+50.         for dont_render in context['cookiecutter']['_copy_without_render']:
+51.             if fnmatch.fnmatch(path, dont_render):
+52.                 return True
+53.     except KeyError:
+54.         return False
+55. 
+56.     return False
+57. 
+58. 
+59. def apply_overwrites_to_context(
+60.     context: dict[str, Any],
+61.     overwrite_context: dict[str, Any],
+62.     *,
+63.     in_dictionary_variable: bool = False,
+64. ) -> None:
+65.     """Modify the given context in place based on the overwrite_context."""
+66.     for variable, overwrite in overwrite_context.items():
+67.         if variable not in context:
+68.             if not in_dictionary_variable:
+69.                 # We are dealing with a new variable on first level, ignore
+70.                 continue
+71.             # We are dealing with a new dictionary variable in a deeper level
+72.             context[variable] = overwrite
+73. 
+74.         context_value = context[variable]
+75.         if isinstance(context_value, list):
+76.             if in_dictionary_variable:
+77.                 context[variable] = overwrite
+78.                 continue
+79.             if isinstance(overwrite, list):
+80.                 # We are dealing with a multichoice variable
+81.                 # Let's confirm all choices are valid for the given context
+82.                 if set(overwrite).issubset(set(context_value)):
+83.                     context[variable] = overwrite
+84.                 else:
+85.                     msg = (
+86.                         f"{overwrite} provided for multi-choice variable "
+87.                         f"{variable}, but valid choices are {context_value}"
+88.                     )
+89.                     raise ValueError(msg)
+90.             else:
+91.                 # We are dealing with a choice variable
+92.                 if overwrite in context_value:
+93.                     # This overwrite is actually valid for the given context
+94.                     # Let's set it as default (by definition first item in list)
+95.                     # see ``cookiecutter.prompt.prompt_choice_for_config``
+96.                     context_value.remove(overwrite)
+97.                     context_value.insert(0, overwrite)
+98.                 else:
+99.                     msg = (
+100.                         f"{overwrite} provided for choice variable "
+101.                         f"{variable}, but the choices are {context_value}."
+102.                     )
+103.                     raise ValueError(msg)
+104.         elif isinstance(context_value, dict) and isinstance(overwrite, dict):
+105.             # Partially overwrite some keys in original dict
+106.             apply_overwrites_to_context(
+107.                 context_value, overwrite, in_dictionary_variable=True
+108.             )
+109.             context[variable] = context_value
+110.         elif isinstance(context_value, bool) and isinstance(overwrite, str):
+111.             # We are dealing with a boolean variable
+112.             # Convert overwrite to its boolean counterpart
+113.             try:
+114.                 context[variable] = YesNoPrompt().process_response(overwrite)
+115.             except InvalidResponse as err:
+116.                 msg = (
+117.                     f"{overwrite} provided for variable "
+118.                     f"{variable} could not be converted to a boolean."
+119.                 )
+120.                 raise ValueError(msg) from err
+121.         else:
+122.             # Simply overwrite the value for this variable
+123.             context[variable] = overwrite
+124. 
+125. 
+126. def generate_context(
+127.     context_file: str = 'cookiecutter.json',
+128.     default_context: dict[str, Any] | None = None,
+129.     extra_context: dict[str, Any] | None = None,
+130. ) -> dict[str, Any]:
+131.     """Generate the context for a Cookiecutter project template.
+132. 
+133.     Loads the JSON file as a Python object, with key being the JSON filename.
+134. 
+135.     :param context_file: JSON file containing key/value pairs for populating
+136.         the cookiecutter's variables.
+137.     :param default_context: Dictionary containing config to take into account.
+138.     :param extra_context: Dictionary containing configuration overrides
+139.     """
+140.     context = OrderedDict([])
+141. 
+142.     try:
+143.         with open(context_file, encoding='utf-8') as file_handle:
+144.             obj = json.load(file_handle, object_pairs_hook=OrderedDict)
+145.     except ValueError as e:
+146.         # JSON decoding error.  Let's throw a new exception that is more
+147.         # friendly for the developer or user.
+148.         full_fpath = os.path.abspath(context_file)
+149.         json_exc_message = str(e)
+150.         our_exc_message = (
+151.             f"JSON decoding error while loading '{full_fpath}'. "
+152.             f"Decoding error details: '{json_exc_message}'"
+153.         )
+154.         raise ContextDecodingException(our_exc_message) from e
+155. 
+156.     # Add the Python object to the context dictionary
+157.     file_name = os.path.split(context_file)[1]
+158.     file_stem = file_name.split('.')[0]
+159.     context[file_stem] = obj
+160. 
+161.     # Overwrite context variable defaults with the default context from the
+162.     # user's global config, if available
+163.     if default_context:
+164.         try:
+165.             apply_overwrites_to_context(obj, default_context)
+166.         except ValueError as error:
+167.             warnings.warn(f"Invalid default received: {error}")
+168.     if extra_context:
+169.         apply_overwrites_to_context(obj, extra_context)
+170. 
+171.     logger.debug('Context generated is %s', context)
+172.     return context
+173. 
+174. 
+175. def generate_file(
+176.     project_dir: str,
+177.     infile: str,
+178.     context: dict[str, Any],
+179.     env: Environment,
+180.     skip_if_file_exists: bool = False,
+181. ) -> None:
+182.     """Render filename of infile as name of outfile, handle infile correctly.
+183. 
+184.     Dealing with infile appropriately:
+185. 
+186.         a. If infile is a binary file, copy it over without rendering.
+187.         b. If infile is a text file, render its contents and write the
+188.            rendered infile to outfile.
+189. 
+190.     Precondition:
+191. 
+192.         When calling `generate_file()`, the root template dir must be the
+193.         current working directory. Using `utils.work_in()` is the recommended
+194.         way to perform this directory change.
+195. 
+196.     :param project_dir: Absolute path to the resulting generated project.
+197.     :param infile: Input file to generate the file from. Relative to the root
+198.         template dir.
+199.     :param context: Dict for populating the cookiecutter's variables.
+200.     :param env: Jinja2 template execution environment.
+201.     """
+202.     logger.debug('Processing file %s', infile)
+203. 
+204.     # Render the path to the output file (not including the root project dir)
+205.     outfile_tmpl = env.from_string(infile)
+206. 
+207.     outfile = os.path.join(project_dir, outfile_tmpl.render(**context))
+208.     file_name_is_empty = os.path.isdir(outfile)
+209.     if file_name_is_empty:
+210.         logger.debug('The resulting file name is empty: %s', outfile)
+211.         return
+212. 
+213.     if skip_if_file_exists and os.path.exists(outfile):
+214.         logger.debug('The resulting file already exists: %s', outfile)
+215.         return
+216. 
+217.     logger.debug('Created file at %s', outfile)
+218. 
+219.     # Just copy over binary files. Don't render.
+220.     logger.debug("Check %s to see if it's a binary", infile)
+221.     if is_binary(infile):
+222.         logger.debug('Copying binary %s to %s without rendering', infile, outfile)
+223.         shutil.copyfile(infile, outfile)
+224.         shutil.copymode(infile, outfile)
+225.         return
+226. 
+227.     # Force fwd slashes on Windows for get_template
+228.     # This is a by-design Jinja issue
+229.     infile_fwd_slashes = infile.replace(os.path.sep, '/')
+230. 
+231.     # Render the file
+232.     try:
+233.         tmpl = env.get_template(infile_fwd_slashes)
+234.     except TemplateSyntaxError as exception:
+235.         # Disable translated so that printed exception contains verbose
+236.         # information about syntax error location
+237.         exception.translated = False
+238.         raise
+239.     rendered_file = tmpl.render(**context)
+240. 
+241.     if context['cookiecutter'].get('_new_lines', False):
+242.         # Use `_new_lines` from context, if configured.
+243.         newline = context['cookiecutter']['_new_lines']
+244.         logger.debug('Using configured newline character %s', repr(newline))
+245.     else:
+246.         # Detect original file newline to output the rendered file.
+247.         # Note that newlines can be a tuple if file contains mixed line endings.
+248.         # In this case, we pick the first line ending we detected.
+249.         with open(infile, encoding='utf-8') as rd:
+250.             rd.readline()  # Read only the first line to load a 'newlines' value.
+251.         newline = rd.newlines[0] if isinstance(rd.newlines, tuple) else rd.newlines
+252.         logger.debug('Using detected newline character %s', repr(newline))
+253. 
+254.     logger.debug('Writing contents to file %s', outfile)
+255. 
+256.     with open(outfile, 'w', encoding='utf-8', newline=newline) as fh:
+257.         fh.write(rendered_file)
+258. 
+259.     # Apply file permissions to output file
+260.     shutil.copymode(infile, outfile)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/main.py.**
+
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/main.py (lines 1-220)
+
+<details>
+<summary>213 lines</summary>
+
+```
+1. """
+2. Main entry point for the `cookiecutter` command.
+3. 
+4. The code in this module is also a good example of how to use Cookiecutter as a
+5. library rather than a script.
+6. """
+7. 
+8. from __future__ import annotations
+9. 
+10. import logging
+11. import os
+12. import sys
+13. from copy import copy
+14. from pathlib import Path
+15. from typing import Any
+16. 
+17. from cookiecutter.config import get_user_config
+18. from cookiecutter.exceptions import InvalidModeException
+19. from cookiecutter.generate import generate_context, generate_files
+20. from cookiecutter.hooks import run_pre_prompt_hook
+21. from cookiecutter.prompt import choose_nested_template, prompt_for_config
+22. from cookiecutter.replay import dump, load
+23. from cookiecutter.repository import determine_repo_dir
+24. from cookiecutter.utils import rmtree
+25. 
+26. logger = logging.getLogger(__name__)
+27. 
+28. 
+29. def cookiecutter(
+30.     template: str,
+31.     checkout: str | None = None,
+32.     no_input: bool = False,
+33.     extra_context: dict[str, Any] | None = None,
+34.     replay: bool | str | None = None,
+35.     overwrite_if_exists: bool = False,
+36.     output_dir: str = '.',
+37.     config_file: str | None = None,
+38.     default_config: bool = False,
+39.     password: str | None = None,
+40.     directory: str | None = None,
+41.     skip_if_file_exists: bool = False,
+42.     accept_hooks: bool = True,
+43.     keep_project_on_failure: bool = False,
+44. ) -> str:
+45.     """
+46.     Run Cookiecutter just as if using it from the command line.
+47. 
+48.     :param template: A directory containing a project template directory,
+49.         or a URL to a git repository.
+50.     :param checkout: The branch, tag or commit ID to checkout after clone.
+51.     :param no_input: Do not prompt for user input.
+52.         Use default values for template parameters taken from `cookiecutter.json`, user
+53.         config and `extra_dict`. Force a refresh of cached resources.
+54.     :param extra_context: A dictionary of context that overrides default
+55.         and user configuration.
+56.     :param replay: Do not prompt for input, instead read from saved json. If
+57.         ``True`` read from the ``replay_dir``.
+58.         if it exists
+59.     :param overwrite_if_exists: Overwrite the contents of the output directory
+60.         if it exists.
+61.     :param output_dir: Where to output the generated project dir into.
+62.     :param config_file: User configuration file path.
+63.     :param default_config: Use default values rather than a config file.
+64.     :param password: The password to use when extracting the repository.
+65.     :param directory: Relative path to a cookiecutter template in a repository.
+66.     :param skip_if_file_exists: Skip the files in the corresponding directories
+67.         if they already exist.
+68.     :param accept_hooks: Accept pre and post hooks if set to `True`.
+69.     :param keep_project_on_failure: If `True` keep generated project directory even when
+70.         generation fails
+71.     """
+72.     if replay and ((no_input is not False) or (extra_context is not None)):
+73.         err_msg = (
+74.             "You can not use both replay and no_input or extra_context "
+75.             "at the same time."
+76.         )
+77.         raise InvalidModeException(err_msg)
+78. 
+79.     config_dict = get_user_config(
+80.         config_file=config_file,
+81.         default_config=default_config,
+82.     )
+83.     base_repo_dir, cleanup_base_repo_dir = determine_repo_dir(
+84.         template=template,
+85.         abbreviations=config_dict['abbreviations'],
+86.         clone_to_dir=config_dict['cookiecutters_dir'],
+87.         checkout=checkout,
+88.         no_input=no_input,
+89.         password=password,
+90.         directory=directory,
+91.     )
+92.     repo_dir, cleanup = base_repo_dir, cleanup_base_repo_dir
+93.     # Run pre_prompt hook
+94.     repo_dir = str(run_pre_prompt_hook(base_repo_dir)) if accept_hooks else repo_dir
+95.     # Always remove temporary dir if it was created
+96.     cleanup = repo_dir != base_repo_dir
+97. 
+98.     import_patch = _patch_import_path_for_repo(repo_dir)
+99.     template_name = os.path.basename(os.path.abspath(repo_dir))
+100.     if replay:
+101.         with import_patch:
+102.             if isinstance(replay, bool):
+103.                 context_from_replayfile = load(config_dict['replay_dir'], template_name)
+104.             else:
+105.                 path, template_name = os.path.split(os.path.splitext(replay)[0])
+106.                 context_from_replayfile = load(path, template_name)
+107. 
+108.     context_file = os.path.join(repo_dir, 'cookiecutter.json')
+109.     logger.debug('context_file is %s', context_file)
+110. 
+111.     if replay:
+112.         context = generate_context(
+113.             context_file=context_file,
+114.             default_context=config_dict['default_context'],
+115.             extra_context=None,
+116.         )
+117.         logger.debug('replayfile context: %s', context_from_replayfile)
+118.         items_for_prompting = {
+119.             k: v
+120.             for k, v in context['cookiecutter'].items()
+121.             if k not in context_from_replayfile['cookiecutter']
+122.         }
+123.         context_for_prompting = {}
+124.         context_for_prompting['cookiecutter'] = items_for_prompting
+125.         context = context_from_replayfile
+126.         logger.debug('prompting context: %s', context_for_prompting)
+127.     else:
+128.         context = generate_context(
+129.             context_file=context_file,
+130.             default_context=config_dict['default_context'],
+131.             extra_context=extra_context,
+132.         )
+133.         context_for_prompting = context
+134.     # preserve the original cookiecutter options
+135.     # print(context['cookiecutter'])
+136.     context['_cookiecutter'] = {
+137.         k: v for k, v in context['cookiecutter'].items() if not k.startswith("_")
+138.     }
+139. 
+140.     # prompt the user to manually configure at the command line.
+141.     # except when 'no-input' flag is set
+142. 
+143.     with import_patch:
+144.         if {"template", "templates"} & set(context["cookiecutter"].keys()):
+145.             nested_template = choose_nested_template(context, repo_dir, no_input)
+146.             return cookiecutter(
+147.                 template=nested_template,
+148.                 checkout=checkout,
+149.                 no_input=no_input,
+150.                 extra_context=extra_context,
+151.                 replay=replay,
+152.                 overwrite_if_exists=overwrite_if_exists,
+153.                 output_dir=output_dir,
+154.                 config_file=config_file,
+155.                 default_config=default_config,
+156.                 password=password,
+157.                 directory=directory,
+158.                 skip_if_file_exists=skip_if_file_exists,
+159.                 accept_hooks=accept_hooks,
+160.                 keep_project_on_failure=keep_project_on_failure,
+161.             )
+162.         if context_for_prompting['cookiecutter']:
+163.             context['cookiecutter'].update(
+164.                 prompt_for_config(context_for_prompting, no_input)
+165.             )
+166. 
+167.     logger.debug('context is %s', context)
+168. 
+169.     # include template dir or url in the context dict
+170.     context['cookiecutter']['_template'] = template
+171. 
+172.     # include output+dir in the context dict
+173.     context['cookiecutter']['_output_dir'] = os.path.abspath(output_dir)
+174. 
+175.     # include repo dir or url in the context dict
+176.     context['cookiecutter']['_repo_dir'] = f"{repo_dir}"
+177. 
+178.     # include checkout details in the context dict
+179.     context['cookiecutter']['_checkout'] = checkout
+180. 
+181.     dump(config_dict['replay_dir'], template_name, context)
+182. 
+183.     # Create project from local context and project template.
+184.     with import_patch:
+185.         result = generate_files(
+186.             repo_dir=repo_dir,
+187.             context=context,
+188.             overwrite_if_exists=overwrite_if_exists,
+189.             skip_if_file_exists=skip_if_file_exists,
+190.             output_dir=output_dir,
+191.             accept_hooks=accept_hooks,
+192.             keep_project_on_failure=keep_project_on_failure,
+193.         )
+194. 
+195.     # Cleanup (if required)
+196.     if cleanup:
+197.         rmtree(repo_dir)
+198.     if cleanup_base_repo_dir:
+199.         rmtree(base_repo_dir)
+200.     return result
+201. 
+202. 
+203. class _patch_import_path_for_repo:  # noqa: N801
+204.     def __init__(self, repo_dir: Path | str) -> None:
+205.         self._repo_dir = f"{repo_dir}" if isinstance(repo_dir, Path) else repo_dir
+206. 
+207.     def __enter__(self) -> None:
+208.         self._path = copy(sys.path)
+209.         sys.path.append(self._repo_dir)
+210. 
+211.     def __exit__(self, _type, _value, _traceback):  # type: ignore[no-untyped-def]
+212.         sys.path = self._path
+213.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### 💬 Copilot
+
+I found the regression: the hook discovery code was changed to pick a single “highest priority” script, which drops the shell hook when a Python hook is present.
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "find_hook\\(",
+  "path": "/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter",
+  "output_mode": "content",
+  "n": true
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py:def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py:    scripts = find_hook(hook_name)
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py:        scripts = find_hook('pre_prompt')
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py:        scripts = find_hook('pre_prompt') or []
+```
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "_EXTENSION_PRIORITY|_get_extension_priority",
+  "path": "/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter",
+  "output_mode": "content",
+  "n": true
+}
+```
+
+</details>
+
+```
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py:_EXTENSION_PRIORITY = {
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py:def _get_extension_priority(script_path: str) -> int:
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py:    return _EXTENSION_PRIORITY.get(ext, 99)
+/tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py:    scripts.sort(key=_get_extension_priority)
+```
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py\n@@\n-def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:\n-    \"\"\"Return the best-matching hook script for the given hook name.\n+def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:\n+    \"\"\"Return matching hook scripts for the given hook name.\n \n     Must be called with the project template as the current working directory.\n     When multiple scripts match the hook name (e.g. both a ``.py`` and a\n-    ``.sh`` variant exist), the script with the highest extension priority is\n-    selected to prevent duplicate execution of the same logical hook.\n+    ``.sh`` variant exist), they are returned in extension-priority order so\n+    execution remains deterministic across platforms.\n@@\n-    :return: A list containing the absolute path to the selected hook script,\n-        or None if no matching script is found\n+    :return: A list containing the absolute paths to the matching hook scripts,\n+        or None if no matching script is found\n@@\n-    # Select the highest-priority script by extension\n-    scripts.sort(key=_get_extension_priority)\n-    selected = scripts[0]\n-    logger.debug(\n-        'Found %d script(s) for hook %s, selected %s',\n-        len(scripts),\n-        hook_name,\n-        os.path.basename(selected),\n-    )\n-    return [selected]\n+    scripts.sort(key=lambda script: (_get_extension_priority(script), script))\n+    logger.debug('Found %d script(s) for hook %s', len(scripts), hook_name)\n+    return scripts\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo/cookiecutter/hooks.py
+```
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### 💬 Copilot
+
+The fix is in; I’m running the hook suite and the broader test run now to make sure the behavior is restored cleanly.
+
+---
+
+<sub>⏱️ 1m 21s</sub>
+
+### ✅ `bash`
+
+**Run targeted and full pytest in container**
+
+$ cd /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo && docker exec bugbash-1684b7a8 bash -lc 'cd /repo && python3 -m pytest tests/test_hooks.py::TestExternalHooks::test_run_hook tests/test_generate_hooks.py tests/test_pre_prompt_hooks.py tests/test_custom_extensions_in_hooks.py -q && python3 -m pytest -q'
+
+<details>
+<summary>14 lines</summary>
+
+```
+Output too large to read at once (41.6 KB). Saved to: /tmp/copilot-tool-output-1776668830042-9bn9db.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 17 items
+
+tests/test_hooks.py::TestExternalHooks::test_run_hook PASSED             [  5%]
+tests/test_generate_hooks.py::test_ignore_hooks_dirs PASSED              [ 11%]
+tests/test_generate_hooks
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776668830042-9bn9db.txt.**
+
+/tmp/copilot-tool-output-1776668830042-9bn9db.txt (lines -40--1)
+
+<details>
+<summary>226 lines</summary>
+
+```
+-40. ============================= test session starts ==============================
+-39. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+-38. cachedir: .pytest_cache
+-37. rootdir: /repo
+-36. configfile: pyproject.toml
+-35. plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+-34. collecting ... collected 17 items
+-33. 
+-32. tests/test_hooks.py::TestExternalHooks::test_run_hook PASSED             [  5%]
+-31. tests/test_generate_hooks.py::test_ignore_hooks_dirs PASSED              [ 11%]
+-30. tests/test_generate_hooks.py::test_run_python_hooks PASSED               [ 17%]
+-29. tests/test_generate_hooks.py::test_run_python_hooks_cwd PASSED           [ 23%]
+-28. tests/test_generate_hooks.py::test_empty_hooks PASSED                    [ 29%]
+-27. tests/test_generate_hooks.py::test_oserror_hooks PASSED                  [ 35%]
+-26. tests/test_generate_hooks.py::test_run_failing_hook_removes_output_directory PASSED [ 41%]
+-25. tests/test_generate_hooks.py::test_run_failing_hook_preserves_existing_output_directory PASSED [ 47%]
+-24. tests/test_generate_hooks.py::test_run_shell_hooks PASSED                [ 52%]
+-23. tests/test_generate_hooks.py::test_run_shell_hooks_win SKIPPED (Win only
+-22. test)                                                                    [ 58%]
+-21. tests/test_generate_hooks.py::test_ignore_shell_hooks PASSED             [ 64%]
+-20. tests/test_generate_hooks.py::test_deprecate_run_hook_from_repo_dir PASSED [ 70%]
+-19. tests/test_pre_prompt_hooks.py::test_run_pre_prompt_python_hook PASSED   [ 76%]
+-18. tests/test_pre_prompt_hooks.py::test_run_pre_prompt_python_hook_fail PASSED [ 82%]
+-17. tests/test_pre_prompt_hooks.py::test_run_pre_prompt_shell_hook PASSED    [ 88%]
+-16. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[pre_gen_hook] PASSED [ 94%]
+-15. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[post_gen_hook] PASSED [100%]
+-14. 
+-13. ================================ tests coverage ================================
+-12. _______________ coverage: platform linux, python 3.10.20-final-0 _______________
+-11. 
+-10. Name                          Stmts   Miss  Cover   Missing
+-9. -----------------------------------------------------------
+-8. cookiecutter/__init__.py          2      0   100%
+-7. cookiecutter/cli.py              77     77     0%   3-258
+-6. cookiecutter/config.py           61     36    41%   38-39, 48-58, 63-86, 113, 117-118, 122-123, 132-133, 139-140
+-5. cookiecutter/environment.py      23      3    87%   41-43
+-4. cookiecutter/exceptions.py       26      4    85%   137-139, 143
+-3. cookiecutter/extensions.py       70     30    57%   32, 45-49, 77, 105, 128-139, 142-144, 148-175
+-2. cookiecutter/find.py             16      1    94%   35
+-1. cookiecutter/generate.py        203     88    57%   51-52, 56, 68-72, 76-103, 106-109, 113-120, 145-154, 164-167, 210-211, 214-215, 222-225, 234-238, 243-244, 272-273, 292-293, 362-364, 397-405, 408-418, 424-434, 439-447, 452-456
+0. cookiecutter/hooks.py           108      2    98%   106-107
+1. cookiecutter/log.py              22     22     0%   3-56
+2. cookiecutter/main.py             73     18    75%   73-77, 101-106, 112-126, 145-146, 197, 199
+3. cookiecutter/prompt.py          191    118    38%   31-42, 53-58, 75-80, 88, 100-135, 146-158, 171, 181-189, 221, 223, 230, 232, 241-247, 257-259, 275-281, 308-309, 318-321, 324-329, 335, 338-340, 351-361, 376-403, 418-438
+4. cookiecutter/replay.py           25      9    64%   31-32, 42-51
+5. cookiecutter/repository.py       42     11    74%   45, 51, 104-112, 114-121, 127, 135-139
+6. cookiecutter/utils.py            63     12    81%   31-32, 51-53, 83-89, 119
+7. cookiecutter/vcs.py              63     48    24%   41-51, 60, 80-139
+8. cookiecutter/zipfile.py          64     54    16%   38-125
+9. -----------------------------------------------------------
+10. TOTAL                          1129    533    53%
+11. ======================== 16 passed, 1 skipped in 3.61s =========================
+12. ============================= test session starts ==============================
+13. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+14. cachedir: .pytest_cache
+15. rootdir: /repo
+16. configfile: pyproject.toml
+17. testpaths: tests
+18. plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+19. collecting ... collected 383 items
+20. 
+21. tests/replay/test_dump.py::test_value_error_if_key_missing_in_context PASSED [  0%]
+22. tests/replay/test_dump.py::test_ioerror_if_replay_dir_creation_fails PASSED [  0%]
+23. tests/replay/test_dump.py::test_run_json_dump PASSED                     [  0%]
+24. tests/replay/test_load.py::test_value_error_if_key_missing_in_context PASSED [  1%]
+25. tests/replay/test_load.py::test_io_error_if_no_replay_file PASSED        [  1%]
+26. tests/replay/test_load.py::test_run_json_load PASSED                     [  1%]
+27. tests/replay/test_replay.py::test_get_replay_file_name[bar] PASSED       [  1%]
+28. tests/replay/test_replay.py::test_get_replay_file_name[bar.json] PASSED  [  2%]
+29. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs0] PASSED [  2%]
+30. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs1] PASSED [  2%]
+31. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs2] PASSED [  2%]
+32. tests/replay/test_replay.py::test_main_does_not_invoke_dump_but_load PASSED [  3%]
+33. tests/replay/test_replay.py::test_main_does_not_invoke_load_but_dump PASSED [  3%]
+34. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Simple expansion] PASSED [  3%]
+35. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Skip expansion (expansion not an abbreviation)] PASSED [  3%]
+36. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Expansion prefix] PASSED [  4%]
+37. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[expansion_override_builtin] PASSED [  4%]
+38. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[expansion_prefix_ignores_suffix] PASSED [  4%]
+39. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (github)] PASSED [  4%]
+40. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (gitlab)] PASSED [  5%]
+41. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (bitbucket)] PASSED [  5%]
+42. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion_prefix_not_0_in_braces PASSED [  5%]
+43. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[/path/to/zipfile.zip-False] PASSED [  6%]
+44. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[https://example.com/path/to/zipfile.zip-True] PASSED [  6%]
+45. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[http://example.com/path/to/zipfile.zip-True] PASSED [  6%]
+46. tests/repository/test_determine_repo_dir_clones_repo.py::test_repository_url_should_clone PASSED [  6%]
+47. tests/repository/test_determine_repo_dir_clones_repo.py::test_repository_url_with_no_context_file PASSED [  7%]
+48. tests/repository/test_determine_repo_dir_finds_existing_cookiecutter.py::test_should_find_existing_cookiecutter PASSED [  7%]
+49. tests/repository/test_determine_repo_dir_finds_subdirectories.py::test_should_find_existing_cookiecutter PASSED [  7%]
+50. tests/repository/test_determine_repo_dir_finds_subdirectories.py::test_local_repo_typo PASSED [  7%]
+51. tests/repository/test_determine_repository_should_use_local_repo.py::test_finds_local_repo PASSED [  8%]
+52. tests/repository/test_determine_repository_should_use_local_repo.py::test_local_repo_with_no_context_raises PASSED [  8%]
+53. tests/repository/test_determine_repository_should_use_local_repo.py::test_local_repo_typo PASSED [  8%]
+54. tests/repository/test_is_repo_url.py::test_is_zip_file[/path/to/zipfile.zip] PASSED [  8%]
+55. tests/repository/test_is_repo_url.py::test_is_zip_file[https://example.com/path/to/zipfile.zip] PASSED [  9%]
+56. tests/repository/test_is_repo_url.py::test_is_zip_file[http://example.com/path/to/zipfile.zip] PASSED [  9%]
+57. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[gitolite@server:team/repo] PASSED [  9%]
+58. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[git@github.com:audreyfeldroy/cookiecutter.git] PASSED [  9%]
+59. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[https://github.com/cookiecutter/cookiecutter.git] PASSED [ 10%]
+60. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[git+https://private.com/gitrepo] PASSED [ 10%]
+61. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[hg+https://private.com/mercurialrepo] PASSED [ 10%]
+62. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[https://bitbucket.org/pokoli/cookiecutter.hg] PASSED [ 10%]
+63. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[file://server/path/to/repo.git] PASSED [ 11%]
+64. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[/audreyr/cookiecutter.git] PASSED [ 11%]
+65. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[/home/audreyr/cookiecutter] PASSED [ 11%]
+66. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[c:\\users\\foo\\appdata\\local\\temp\\1\\pytest-0\\test_default_output_dir0\\template] PASSED [ 12%]
+67. tests/repository/test_is_repo_url.py::test_expand_abbreviations PASSED   [ 12%]
+68. tests/repository/test_repository_has_cookiecutter_json.py::test_valid_repository PASSED [ 12%]
+69. tests/repository/test_repository_has_cookiecutter_json.py::test_invalid_repository[tests/fake-repo-bad] PASSED [ 12%]
+70. tests/repository/test_repository_has_cookiecutter_json.py::test_invalid_repository[tests/unknown-repo] PASSED [ 13%]
+71. tests/test_abort_generate_on_hook_error.py::test_hooks_raises_errors[pre_gen_hook_raises_error] PASSED [ 13%]
+72. tests/test_abort_generate_on_hook_error.py::test_hooks_raises_errors[post_gen_hook_raises_error] PASSED [ 13%]
+73. tests/test_cli.py::test_cli_version[-V] PASSED                           [ 13%]
+74. tests/test_cli.py::test_cli_version[--version] PASSED                    [ 14%]
+75. tests/test_cli.py::test_cli_error_on_existing_output_directory PASSED    [ 14%]
+76. tests/test_cli.py::test_cli PASSED                                       [ 14%]
+77. tests/test_cli.py::test_cli_verbose PASSED                               [ 14%]
+78. tests/test_cli.py::test_cli_replay PASSED                                [ 15%]
+79. tests/test_cli.py::test_cli_replay_file PASSED                           [ 15%]
+80. tests/test_cli.py::test_cli_replay_generated PASSED                      [ 15%]
+81. tests/test_cli.py::test_cli_exit_on_noinput_and_replay PASSED            [ 15%]
+82. tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[-f] PASSED [ 16%]
+83. tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[--overwrite-if-exists] PASSED [ 16%]
+84. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_does_not_exist[-f] PASSED [ 16%]
+85. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_does_not_exist[--overwrite-if-exists] PASSED [ 16%]
+86. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_exists[-f] PASSED [ 17%]
+87. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_exists[--overwrite-if-exists] PASSED [ 17%]
+88. tests/test_cli.py::test_cli_output_dir[-o] PASSED                        [ 17%]
+89. tests/test_cli.py::test_cli_output_dir[--output-dir] PASSED              [ 18%]
+90. tests/test_cli.py::test_cli_help[-h] PASSED                              [ 18%]
+91. tests/test_cli.py::test_cli_help[--help] PASSED                          [ 18%]
+92. tests/test_cli.py::test_cli_help[help] PASSED                            [ 18%]
+93. tests/test_cli.py::test_user_config PASSED                               [ 19%]
+94. tests/test_cli.py::test_default_user_config_overwrite PASSED             [ 19%]
+95. tests/test_cli.py::test_default_user_config PASSED                       [ 19%]
+96. tests/test_cli.py::test_echo_undefined_variable_error PASSED             [ 19%]
+97. tests/test_cli.py::test_echo_unknown_extension_error PASSED              [ 20%]
+98. tests/test_cli.py::test_local_extension PASSED                           [ 20%]
+99. tests/test_cli.py::test_local_extension_not_available PASSED             [ 20%]
+100. tests/test_cli.py::test_cli_extra_context PASSED                         [ 20%]
+101. tests/test_cli.py::test_cli_extra_context_invalid_format PASSED          [ 21%]
+102. tests/test_cli.py::test_debug_file_non_verbose PASSED                    [ 21%]
+103. tests/test_cli.py::test_debug_file_verbose PASSED                        [ 21%]
+104. tests/test_cli.py::test_debug_list_installed_templates PASSED            [ 21%]
+105. tests/test_cli.py::test_debug_list_installed_templates_failure PASSED    [ 22%]
+106. tests/test_cli.py::test_directory_repo PASSED                            [ 22%]
+107. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=yes-None-True] PASSED [ 22%]
+108. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=no-None-False] PASSED [ 22%]
+109. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-yes-True] PASSED [ 23%]
+110. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-no-False] PASSED [ 23%]
+111. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=yes-None-True] PASSED [ 23%]
+112. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=no-None-False] PASSED [ 24%]
+113. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-yes-True] PASSED [ 24%]
+114. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-no-False] PASSED [ 24%]
+115. tests/test_cli.py::test_cli_with_json_decoding_error PASSED              [ 24%]
+116. tests/test_cli.py::test_cli_with_pre_prompt_hook PASSED                  [ 25%]
+117. tests/test_cli.py::test_cli_with_pre_prompt_hook_fail PASSED             [ 25%]
+118. tests/test_cookiecutter_invocation.py::test_should_invoke_main PASSED    [ 25%]
+119. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_project_dir[tests/fake-repo-pre/] PASSED [ 25%]
+120. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_project_dir[tests/fake-repo-pre] PASSED [ 26%]
+121. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_extra_context PASSED [ 26%]
+122. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_templated_context PASSED [ 26%]
+123. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_rendered_file PASSED [ 26%]
+124. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_dict_values_in_context PASSED [ 27%]
+125. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_template_cleanup PASSED [ 27%]
+126. tests/test_cookiecutter_local_with_input.py::test_cookiecutter_local_with_input PASSED [ 27%]
+127. tests/test_cookiecutter_local_with_input.py::test_cookiecutter_input_extra_context PASSED [ 27%]
+128. tests/test_cookiecutter_nested_templates.py::test_cookiecutter_nested_templates[fake-nested-templates-fake-project] PASSED [ 28%]
+129. tests/test_cookiecutter_nested_templates.py::test_cookiecutter_nested_templates[fake-nested-templates-old-style-fake-package] PASSED [ 28%]
+130. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[pre_gen_hook] PASSED [ 28%]
+131. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[post_gen_hook] PASSED [ 28%]
+132. tests/test_default_extensions.py::test_jinja2_time_extension PASSED      [ 29%]
+133. tests/test_default_extensions.py::test_jinja2_slugify_extension PASSED   [ 29%]
+134. tests/test_default_extensions.py::test_jinja2_uuid_extension PASSED      [ 29%]
+135. tests/test_environment.py::test_env_should_raise_for_unknown_extension PASSED [ 30%]
+136. tests/test_environment.py::test_env_should_come_with_default_extensions PASSED [ 30%]
+137. tests/test_exceptions.py::test_undefined_variable_to_str PASSED          [ 30%]
+138. tests/test_find.py::test_find_template[template with default jinja strings] PASSED [ 30%]
+139. tests/test_find.py::test_find_template[template with custom jinja strings] PASSED [ 31%]
+140. tests/test_find.py::test_find_template[template with custom jinja strings but folder with default jinja strings] PASSED [ 31%]
+141. tests/test_find.py::test_find_template[template missing folder] PASSED   [ 31%]
+142. tests/test_generate_context.py::test_generate_context[input_params0-expected_context0] PASSED [ 31%]
+143. tests/test_generate_context.py::test_generate_context[input_params1-expected_context1] PASSED [ 32%]
+144. tests/test_generate_context.py::test_generate_context[input_params2-expected_context2] PASSED [ 32%]
+145. tests/test_generate_context.py::test_generate_context[input_params3-expected_context3] PASSED [ 32%]
+146. tests/test_generate_context.py::test_generate_context_with_json_decoding_error PASSED [ 32%]
+147. tests/test_generate_context.py::test_default_context_replacement_in_generate_context PASSED [ 33%]
+148. tests/test_generate_context.py::test_generate_context_decodes_non_ascii_chars PASSED [ 33%]
+149. tests/test_generate_context.py::test_apply_overwrites_does_include_unused_variables PASSED [ 33%]
+150. tests/test_generate_context.py::test_apply_overwrites_sets_non_list_value PASSED [ 33%]
+151. tests/test_generate_context.py::test_apply_overwrites_does_not_modify_choices_for_invalid_overwrite PASSED [ 34%]
+152. tests/test_generate_context.py::test_apply_overwrites_invalid_overwrite PASSED [ 34%]
+153. tests/test_generate_context.py::test_apply_overwrites_sets_multichoice_values PASSED [ 34%]
+154. tests/test_generate_context.py::test_apply_overwrites_invalid_multichoice_values PASSED [ 34%]
+155. tests/test_generate_context.py::test_apply_overwrites_error_additional_values PASSED [ 35%]
+156. tests/test_generate_context.py::test_apply_overwrites_in_dictionaries PASSED [ 35%]
+157. tests/test_generate_context.py::test_apply_overwrites_sets_default_for_choice_variable PASSED [ 35%]
+158. tests/test_generate_context.py::test_apply_overwrites_in_nested_dict PASSED [ 36%]
+159. tests/test_generate_context.py::test_apply_overwrite_context_as_in_nested_dict_with_additional_values PASSED [ 36%]
+160. tests/test_generate_context.py::test_apply_overwrites_in_nested_dict_additional_values PASSED [ 36%]
+161. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[1-expected0] PASSED [ 36%]
+162. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[true-expected1] PASSED [ 37%]
+163. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[t-expected2] PASSED [ 37%]
+164. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[yes-expected3] PASSED [ 37%]
+165. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[y-expected4] PASSED [ 37%]
+166. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[on-expected5] PASSED [ 38%]
+167. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[0-expected6] PASSED [ 38%]
+168. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[false-expected7] PASSED [ 38%]
+169. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[f-expected8] PASSED [ 38%]
+170. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[no-expected9] PASSED [ 39%]
+171. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[n-expected10] PASSED [ 39%]
+172. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[off-expected11] PASSED [ 39%]
+173. tests/test_generate_context.py::test_apply_overwrites_error_overwrite_value_as_boolean_string PASSED [ 39%]
+174. tests/test_generate_copy_without_render.py::test_generate_copy_without_render_extensions PASSED [ 40%]
+175. tests/test_generate_copy_without_render_override.py::test_generate_copy_without_render_extensions PASSED [ 40%]
+176. tests/test_generate_file.py::test_generate_file PASSED                   [ 40%]
+177. tests/test_generate_file.py::test_generate_file_jsonify_filter PASSED    [ 40%]
+178. tests/test_generate_file.py::test_generate_file_random_ascii_string[True-10] PASSED [ 41%]
+179. tests/test_generate_file.py::test_generate_file_random_ascii_string[True-40] PASSED [ 41%]
+180. tests/test_generate_file.py::test_generate_file_random_ascii_string[False-10] PASSED [ 41%]
+181. tests/test_generate_file.py::test_generate_file_random_ascii_string[False-40] PASSED [ 42%]
+182. tests/test_generate_file.py::test_generate_file_with_true_condition PASSED [ 42%]
+183. tests/test_generate_file.py::test_generate_file_with_false_condition PASSED [ 42%]
+184. tests/test_generate_file.py::test_generate_file_verbose_template_syntax_error PASSED [ 42%]
+
+[Output truncated. Use view_range=[185, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 473 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 30s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_goldeneye_aq14k2h0/repo && git --no-pager diff
+
+<details>
+<summary>39 lines</summary>
+
+```diff
+diff --git a/cookiecutter/hooks.py b/cookiecutter/hooks.py
+index 020fec9..6967b82 100644
+--- a/cookiecutter/hooks.py
++++ b/cookiecutter/hooks.py
+@@ -88,16 +88,16 @@ def valid_hook(hook_file: str, hook_name: str) -> bool:
+ 
+ 
+ def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:
+-    """Return the best-matching hook script for the given hook name.
++    """Return matching hook scripts for the given hook name.
+ 
+     Must be called with the project template as the current working directory.
+     When multiple scripts match the hook name (e.g. both a ``.py`` and a
+-    ``.sh`` variant exist), the script with the highest extension priority is
+-    selected to prevent duplicate execution of the same logical hook.
++    ``.sh`` variant exist), they are returned in extension-priority order so
++    execution remains deterministic across platforms.
+ 
+     :param hook_name: The hook to find
+     :param hooks_dir: The hook directory in the template
+-    :return: A list containing the absolute path to the selected hook script,
++    :return: A list containing the absolute paths to the matching hook scripts,
+         or None if no matching script is found
+     """
+     logger.debug('hooks_dir is %s', os.path.abspath(hooks_dir))
+@@ -115,16 +115,9 @@ def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:
+     if not scripts:
+         return None
+ 
+-    # Select the highest-priority script by extension
+-    scripts.sort(key=_get_extension_priority)
+-    selected = scripts[0]
+-    logger.debug(
+-        'Found %d script(s) for hook %s, selected %s',
+-        len(scripts),
+-        hook_name,
+-        os.path.basename(selected),
+-    )
+-    return [selected]
++    scripts.sort(key=lambda script: (_get_extension_priority(script), script))
++    logger.debug('Found %d script(s) for hook %s', len(scripts), hook_name)
++    return scripts
+ 
+ 
+ def run_script(
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 37s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `cookiecutter/hooks.py`: hook discovery now returns **all** matching hook scripts in a deterministic priority order instead of picking just one “highest-priority” script.
+
+That restores the expected behavior where both the Python and shell `pre_gen_project` hooks run when they coexist in the template.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
