@@ -207,6 +207,22 @@ class TestExternalHooks:
         assert os.path.isfile('tests/context_post.txt')
         assert 'tests' not in os.getcwd()
 
+    def test_find_hook_returns_all_matching_scripts(self) -> None:
+        """Find all hook scripts that share the same hook name."""
+        with utils.work_in(self.repo_path):
+            if sys.platform.startswith('win'):
+                expected_pre = [
+                    os.path.abspath('hooks/pre_gen_project.py'),
+                    os.path.abspath('hooks/pre_gen_project.bat'),
+                ]
+            else:
+                expected_pre = [
+                    os.path.abspath('hooks/pre_gen_project.py'),
+                    os.path.abspath('hooks/pre_gen_project.sh'),
+                ]
+
+            assert hooks.find_hook('pre_gen_project') == expected_pre
+
     def test_run_hook(self) -> None:
         """Execute hook from specified template in specified output \
         directory."""
