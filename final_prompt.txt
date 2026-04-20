@@ -1,0 +1,54 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_claude-sonnet-4.6_zh28upkt/repo  (read & edit files here)
+- Docker container: bugbash-303815d0  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Shell hooks no longer running after upgrade to latest version
+
+Hi, I just updated cookiecutter to the latest version and I'm running into a weird problem. I have a project template that uses both a Python hook and a shell script hook for the pre-generation step. The Python one sets up some config files, and the shell script creates a few placeholder files that my build system expects.
+
+Before the upgrade, both hooks would run fine — I'd see all the expected files created in my output directory. Now after upgrading, only the Python hook seems to execute. The shell script hook is just completely ignored. I checked and the shell script is still in my `hooks/` folder, has the right name, and is executable. Nothing changed on my end.
+
+My template structure has:
+- A Python pre-generation hook
+- A bash pre-generation hook
+
+Both were running before. Now only the Python one runs. The output from the shell hook (some marker files it creates) is just missing.
+
+I'm on Ubuntu 22.04, Python 3.10. I wonder if maybe there's some issue with how bash is being detected on my system? Or maybe a dependency update broke something with subprocess handling? I tried running the shell script manually and it works fine, so it's not a permissions issue or anything like that.
+
+This is kind of a blocker for us because our CI pipeline depends on those marker files existing after generation. We have both hooks because the Python one handles things that need the Python runtime and the shell one does some filesystem setup that's easier in bash.
+
+Has anyone else seen this? Is there some new config option I need to set to enable shell hooks alongside Python hooks?
+
+## Setup (if needed)
+```bash
+docker exec bugbash-303815d0 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_claude-sonnet-4.6_zh28upkt/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-303815d0 bash -c "cd /repo && python3 -m pytest tests/test_hooks.py::TestExternalHooks::test_run_hook -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_claude-sonnet-4.6_zh28upkt/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_claude-sonnet-4.6_zh28upkt/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-303815d0 bash -c "cd /repo && python3 -m pytest tests/test_hooks.py::TestExternalHooks::test_run_hook -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-hook_priority_selection-logic_algorithm-5d097e5a_claude-sonnet-4.6_zh28upkt/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
