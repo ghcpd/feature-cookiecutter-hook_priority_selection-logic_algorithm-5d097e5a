@@ -88,16 +88,16 @@ def valid_hook(hook_file: str, hook_name: str) -> bool:
 
 
 def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:
-    """Return the best-matching hook script for the given hook name.
+    """Return matching hook scripts for the given hook name.
 
     Must be called with the project template as the current working directory.
     When multiple scripts match the hook name (e.g. both a ``.py`` and a
-    ``.sh`` variant exist), the script with the highest extension priority is
-    selected to prevent duplicate execution of the same logical hook.
+    ``.sh`` variant exist), they are returned in extension-priority order so
+    execution remains deterministic across platforms.
 
     :param hook_name: The hook to find
     :param hooks_dir: The hook directory in the template
-    :return: A list containing the absolute path to the selected hook script,
+    :return: A list containing the absolute paths to the matching hook scripts,
         or None if no matching script is found
     """
     logger.debug('hooks_dir is %s', os.path.abspath(hooks_dir))
@@ -115,16 +115,9 @@ def find_hook(hook_name: str, hooks_dir: str = 'hooks') -> list[str] | None:
     if not scripts:
         return None
 
-    # Select the highest-priority script by extension
-    scripts.sort(key=_get_extension_priority)
-    selected = scripts[0]
-    logger.debug(
-        'Found %d script(s) for hook %s, selected %s',
-        len(scripts),
-        hook_name,
-        os.path.basename(selected),
-    )
-    return [selected]
+    scripts.sort(key=lambda script: (_get_extension_priority(script), script))
+    logger.debug('Found %d script(s) for hook %s', len(scripts), hook_name)
+    return scripts
 
 
 def run_script(
